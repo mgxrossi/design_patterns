@@ -1,0 +1,22 @@
+@startuml
+!pragma layout smetana
+
+class Client {
+  - int id
+  - String nom
+  - String prenom
+}
+
+abstract class Compte {
+  - int id
+  - double solde
+  - int idClient
+}
+
+' à toi : CompteCourant, CompteEpargne, Operation
+
+' les liens entre objets métier :
+Compte <|-- CompteCourant
+Client "1" o-- "*" Compte : possède
+
+@enduml
